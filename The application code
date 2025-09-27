@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAIDERS HQ — Application</title>
+<style>
+  body { font-family: Arial, sans-serif; background: linear-gradient(to bottom, #1a1a1a, #000); color: #f0f0f0; margin: 0; padding: 0; }
+  .container { max-width: 900px; margin: auto; padding: 20px; }
+  h1 { text-align: center; }
+  input, textarea, select { width: 100%; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #555; background: #111; color: #f0f0f0; }
+  button { padding: 10px 15px; margin: 5px; border: none; border-radius: 6px; background: #333; color: #fff; cursor: pointer; }
+  button:hover { background: #555; }
+  .error { color: #ff5555; font-size: 0.9em; }
+  .submission { background: #111; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #555; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>RAIDERS HQ — Application</h1>
+<form id="raidersForm">
+  <label>Discord Username (with #)</label>
+  <input type="text" id="discord" placeholder="e.g. RaiderKing#1234">
+  <span class="error" id="discordError"></span><label>Age</label> <input type="number" id="age" placeholder="e.g. 18"> <span class="error" id="ageError"></span>
+
+<label>Timezone / Active Hours</label> <input type="text" id="timezone" placeholder="e.g. GMT+3 — Evenings"> <span class="error" id="timezoneError"></span>
+
+<label>Why do you want to join the RAIDERS?</label>
+
+  <textarea id="why" rows="3" placeholder="Be honest."></textarea><span class="error" id="whyError"></span>
+
+<label>What can you bring to the team?</label> <input type="text" id="bring" placeholder="Skills, roles, energy...">
+
+<label>Previous teams/servers</label> <input type="text" id="previous" placeholder="Optional">
+
+<label>Loyalty (will you follow rules?)</label> <select id="loyalty"> <option>Yes</option> <option>Maybe</option> <option>No</option> </select>
+
+<label>Active per week</label> <input type="text" id="activeHours" placeholder="e.g. 10 hours">
+
+<label>Battle Cry</label> <input type="text" id="battleCry" placeholder="Make us roar.">
+
+<label><input type="checkbox" id="human"> I am not a bot</label> <span class="error" id="humanError"></span>
+
+<button type="submit">Submit Application</button>
+
+</form>
+<h2>Submissions</h2>
+<div id="submissions"></div>
+<script>
+const ADMIN_PASSWORD = 'RAIDERS2025';
+let submissions = JSON.parse(localStorage.getItem('raiders_submissions')) || [];
+const form = document.getElementById('raidersForm');
+const subsDiv = document.getElementById('submissions');function renderSubmissions() { subsDiv.innerHTML = ''; submissions.forEach((s, i) => { const div = document.createElement('div'); div.className = 'submission'; div.innerHTML = <strong>${s.discord}</strong> (${s.age}, ${s.timezone})<br>Why: ${s.why}<br>Bring: ${s.bring}<br>Loyalty: ${s.loyalty}<br>Active: ${s.activeHours}<br>Previous: ${s.previous}<br>Battle Cry: ${s.battleCry}; subsDiv.appendChild(div); }); }
+
+form.addEventListener('submit', function(e){ e.preventDefault(); let valid = true; ['discord','age','timezone','why','human'].forEach(id => document.getElementById(id+'Error').innerText=''); if(!document.getElementById('discord').value.includes('#')) {document.getElementById('discordError').innerText='Include #1234'; valid=false;} if(document.getElementById('age').value < 10){document.getElementById('ageError').innerText='Age 10+'; valid=false;} if(!document.getElementById('timezone').value){document.getElementById('timezoneError').innerText='Required'; valid=false;} if(document.getElementById('why').value.length<8){document.getElementById('whyError').innerText='8+ chars'; valid=false;} if(!document.getElementById('human').checked){document.getElementById('humanError').innerText='Confirm human'; valid=false;} if(!valid) return; const data = { discord: document.getElementById('discord').value, age: document.getElementById('age').value, timezone: document.getElementById('timezone').value, why: document.getElementById('why').value, bring: document.getElementById('bring').value, previous: document.getElementById('previous').value, loyalty: document.getElement
+
